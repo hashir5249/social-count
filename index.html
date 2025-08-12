@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Platforms Overview</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f4f8;
+    transition: background 0.5s ease;
+  }
+  header {
+    background-image: url('header-vlogger.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 200px;
+  }
+  footer {
+    background-image: url('footer-money.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+  }
+  nav button {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    color: white;
+    transition: transform 0.2s ease;
+  }
+  nav button:hover {
+    transform: scale(1.05);
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hidden {
+    display: none;
+  }
+  .calculator {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+  }
+  .calculator input {
+    padding: 8px;
+    width: calc(100% - 20px);
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  .calculator button {
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #333;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header></header>
+
+<nav>
+  <button id="btn-tiktok" style="background:#000;">TikTok</button>
+  <button id="btn-youtube" style="background:#FF0000;">YouTube</button>
+  <button id="btn-instagram" style="background:linear-gradient(45deg, #F58529, #DD2A7B, #8134AF);">Instagram</button>
+  <button id="btn-facebook" style="background:#1877F2;">Facebook</button>
+</nav>
+
+<div class="container">
+  <div id="section-tiktok">
+    <h2><img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" class="logo"> TikTok</h2>
+    <p><strong>Availability:</strong> Over 150 countries, including Pakistan.</p>
+    <p><strong>Monetization Criteria:</strong> Age 18+, 10,000 followers, 100,000 views in last 30 days.</p>
+    <p><strong>Methods:</strong> Creator Fund, TikTok Pulse, Live Gifts.</p>
+    <p><strong>Payment Basis:</strong> Views, Engagement, Ad Revenue.</p>
+    <div class="calculator">
+      <h3>Estimate Your TikTok Earnings</h3>
+      <input type="number" id="tiktok-views" placeholder="Enter Monthly Views">
+      <input type="number" id="tiktok-cpm" placeholder="Enter CPM (per 1000 views)">
+      <button onclick="calculate('tiktok')">Calculate</button>
+      <p id="tiktok-result"></p>
+    </div>
+  </div>
+
+  <div id="section-youtube" class="hidden">
+    <h2><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/YouTube_icon_%282013-2017%29.png" class="logo"> YouTube</h2>
+    <p><strong>Availability:</strong> Global, including Pakistan.</p>
+    <p><strong>Monetization Criteria:</strong> 1,000 subscribers + 4,000 watch hours (12 months) or 10M Shorts views (90 days).</p>
+    <p><strong>Methods:</strong> Ad Revenue, Channel Memberships, Super Chat.</p>
+    <p><strong>Payment Basis:</strong> Ad Revenue, Views, Shorts Revenue Share.</p>
+    <div class="calculator">
+      <h3>Estimate Your YouTube Earnings</h3>
+      <input type="number" id="youtube-views" placeholder="Enter Monthly Views">
+      <input type="number" id="youtube-cpm" placeholder="Enter CPM (per 1000 views)">
+      <button onclick="calculate('youtube')">Calculate</button>
+      <p id="youtube-result"></p>
+    </div>
+  </div>
+
+  <div id="section-instagram" class="hidden">
+    <h2><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" class="logo"> Instagram</h2>
+    <p><strong>Availability:</strong> Most countries; monetization varies. Reels Bonus not officially in Pakistan yet.</p>
+    <p><strong>Methods:</strong> Reels Bonus, Badges, Branded Content.</p>
+    <p><strong>Payment Basis:</strong> Brand Deals, Live Badges, Views.</p>
+    <div class="calculator">
+      <h3>Estimate Your Instagram Earnings</h3>
+      <input type="number" id="instagram-views" placeholder="Enter Monthly Views">
+      <input type="number" id="instagram-cpm" placeholder="Enter CPM (per 1000 views)">
+      <button onclick="calculate('instagram')">Calculate</button>
+      <p id="instagram-result"></p>
+    </div>
+  </div>
+
+  <div id="section-facebook" class="hidden">
+    <h2><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" class="logo"> Facebook</h2>
+    <p><strong>Availability:</strong> Global; features vary. In-stream ads and Stars available in Pakistan.</p>
+    <p><strong>Methods:</strong> In-stream Ads, Stars, Fan Subscriptions.</p>
+    <p><strong>Payment Basis:</strong> Views, Ads, Live Gifts.</p>
+    <div class="calculator">
+      <h3>Estimate Your Facebook Earnings</h3>
+      <input type="number" id="facebook-views" placeholder="Enter Monthly Views">
+      <input type="number" id="facebook-cpm" placeholder="Enter CPM (per 1000 views)">
+      <button onclick="calculate('facebook')">Calculate</button>
+      <p id="facebook-result"></p>
+    </div>
+  </div>
+</div>
+
+<footer></footer>
+
+<script>
+  const body = document.body;
+  const sections = {
+    tiktok: document.getElementById('section-tiktok'),
+    youtube: document.getElementById('section-youtube'),
+    instagram: document.getElementById('section-instagram'),
+    facebook: document.getElementById('section-facebook')
+  };
+
+  document.getElementById('btn-tiktok').onclick = () => {
+    changeTheme('#000', '#fff');
+    showSection('tiktok');
+  };
+  document.getElementById('btn-youtube').onclick = () => {
+    changeTheme('#FF0000', '#fff');
+    showSection('youtube');
+  };
+  document.getElementById('btn-instagram').onclick = () => {
+    changeTheme('linear-gradient(45deg, #F58529, #DD2A7B, #8134AF)', '#fff');
+    showSection('instagram');
+  };
+  document.getElementById('btn-facebook').onclick = () => {
+    changeTheme('#1877F2', '#fff');
+    showSection('facebook');
+  };
+
+  function changeTheme(bg, textColor) {
+    body.style.background = bg;
+    body.style.color = textColor;
+  }
+
+  function showSection(id) {
+    Object.keys(sections).forEach(key => {
+      sections[key].classList.add('hidden');
+    });
+    sections[id].classList.remove('hidden');
+  }
+
+  function calculate(platform) {
+    const views = document.getElementById(`${platform}-views`).value;
+    const cpm = document.getElementById(`${platform}-cpm`).value;
+    if (views && cpm) {
+      const earnings = (views / 1000) * cpm;
+      document.getElementById(`${platform}-result`).innerText = `Estimated Monthly Earnings: $${earnings.toFixed(2)}`;
+    } else {
+      document.getElementById(`${platform}-result`).innerText = 'Please enter both values.';
+    }
+  }
+</script>
+</body>
+</html>
